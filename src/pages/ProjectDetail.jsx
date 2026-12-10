@@ -145,14 +145,10 @@ export default function ProjectDetail() {
         <Link to="/portfolio" className="pdetail__back">
           ← All projects
         </Link>
-        <button type="button" className="btn btn--ghost btn--sm" onClick={() => window.print()}>
-          Save as PDF
-        </button>
       </div>
 
       <header className="pdetail__head">
         <div className="pdetail__intro">
-          <p className="page__eyebrow">Portfolio · Jackie Fleming</p>
           <h1 className="page__title">{title}</h1>
           <p className="page__lead">{detail.summary}</p>
         </div>
@@ -192,6 +188,15 @@ export default function ProjectDetail() {
           ))}
         </section>
       ))}
+
+      <div className="pdetail__foot no-print">
+        <Link to="/portfolio" className="pdetail__back">
+          ← All projects
+        </Link>
+        <button type="button" className="btn btn--ghost" onClick={() => window.print()}>
+          Save as PDF
+        </button>
+      </div>
     </article>
   )
 }
