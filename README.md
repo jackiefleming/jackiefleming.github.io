@@ -24,9 +24,10 @@ Update `profile`, `highlights`, `strengths`, `competencies`, `interests`,
 Requirements and the add-on backlog live in [`PRD.md`](PRD.md).
 
 - **Phone number** is intentionally not on the site (email + LinkedIn only).
-- **Portfolio** is hidden for now. To bring it back, replace the placeholder
-  `projects` in `resume.js`, then uncomment the Portfolio import/route in
-  `src/App.jsx` and the nav link in `src/components/Nav.jsx`.
+- **Portfolio** projects live in [`src/data/portfolio.js`](src/data/portfolio.js).
+  Each is a widget on `/portfolio`; set `status: 'live'` and fill in `detail` to
+  publish its page at `/portfolio/<slug>`. Illustrations are in
+  `src/components/ProjectArt.jsx`.
 
 ## Deploy
 
@@ -41,9 +42,9 @@ index.html            App shell + fonts + SPA redirect restore
 public/404.html       GitHub Pages SPA deep-link fallback
 src/
   main.jsx            React + Router entry
-  App.jsx             Routes (/, /resume; /portfolio hidden)
+  App.jsx             Routes (/, /resume, /portfolio, /portfolio/:slug)
   index.css           Editorial theme (all styles)
   data/resume.js      ← all site content
   components/         Nav, Footer
-  pages/              About, Resume, Portfolio (hidden)
+  pages/              About, Resume, Portfolio, ProjectDetail
 ```

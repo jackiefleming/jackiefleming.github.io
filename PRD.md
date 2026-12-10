@@ -58,6 +58,19 @@ forecasting expertise, now applied to corporate finance.*
 5. Contact form (would need a third-party form service).
 6. Analytics (privacy-friendly visitor counts).
 
+## 4b. Phase 2 — Portfolio (in progress, Dec 2026)
+
+- `/portfolio`: grid of colorful widgets in a flat "vector minimalism" style,
+  palette from the funky ice-cream-pint reference, each widget pairing two
+  complementary colors (green/purple, blue/orange, etc.).
+- Motion: widget **shivers on hover**; on click it **presses into its shadow like a
+  button**, then opens the detail page. Motion is off for reduced-motion users.
+- 8 projects: Database Design and Data Modeling, the sewing pattern library (**live, detail page**),
+  plus 7 marked **"Coming soon"**: Financial Statements Data Analytics, AI Generated
+  Video Content, AI Generated Images for Ad Campaign, NotebookLM Content
+  Generation, n8n Workflow & Docker, Claude Skills, Local LLM Training.
+- Adding a project = an entry in `src/data/portfolio.js` (+ an illustration).
+
 ## 5. Name & design direction
 
 - **Site name:** "Jackie Fleming", with focus line **"FP&A · Planning & Strategy"**.

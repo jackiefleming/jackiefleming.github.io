@@ -157,29 +157,3 @@ export const experience = [
     ],
   },
 ]
-
-// Portfolio is hidden for v1 (no nav link or route). These are placeholders kept
-// for when real case studies are ready — see PRD.md "later add-ons".
-export const projects = [
-  {
-    title: 'DCF & Valuation Model',
-    category: 'Financial Modeling',
-    summary:
-      'End-to-end free cash flow model with WACC build-up, tax-shield valuation, and a trading-multiples cross-check.',
-    tags: ['DCF', 'WACC', 'Valuation'],
-  },
-  {
-    title: 'Site Analytics Migration',
-    category: 'Data & Operations',
-    summary:
-      "Led See's Candies' migration to a new web analytics platform and stood up a durable pricing-adjustment process.",
-    tags: ['Analytics', 'Pricing', 'Process'],
-  },
-  {
-    title: 'Inventory Planning Playbook',
-    category: 'Strategy & Ops',
-    summary:
-      'Frameworks for managing availability across a high-growth category — balancing service levels against markdown risk.',
-    tags: ['Inventory', 'Forecasting', 'Retail'],
-  },
-]

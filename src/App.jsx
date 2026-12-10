@@ -4,8 +4,8 @@ import Nav from './components/Nav.jsx'
 import Footer from './components/Footer.jsx'
 import About from './pages/About.jsx'
 import Resume from './pages/Resume.jsx'
-// Portfolio hidden until real case studies are ready (see PRD.md).
-// import Portfolio from './pages/Portfolio.jsx'
+import Portfolio from './pages/Portfolio.jsx'
+import ProjectDetail from './pages/ProjectDetail.jsx'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -24,7 +24,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={<About />} />
           <Route path="/resume" element={<Resume />} />
-          {/* <Route path="/portfolio" element={<Portfolio />} /> */}
+          <Route path="/portfolio" element={<Portfolio />} />
+          <Route path="/portfolio/:slug" element={<ProjectDetail />} />
           <Route path="*" element={<About />} />
         </Routes>
       </main>

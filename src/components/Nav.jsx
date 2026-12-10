@@ -5,8 +5,7 @@ import { profile } from '../data/resume.js'
 const links = [
   { to: '/', label: 'About', end: true },
   { to: '/resume', label: 'Resume' },
-  // Portfolio hidden until real case studies are ready (see PRD.md):
-  // { to: '/portfolio', label: 'Portfolio' },
+  { to: '/portfolio', label: 'Portfolio' },
 ]
 
 export default function Nav() {
