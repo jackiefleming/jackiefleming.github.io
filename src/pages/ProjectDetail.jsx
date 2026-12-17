@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { projects } from '../data/portfolio.js'
 import ProjectThumb from '../components/ProjectThumb.jsx'
@@ -10,10 +11,53 @@ function Todo({ text }) {
   return <p className="pd-todo">{text}</p>
 }
 
+// **bold** and `code` inside copy.
+function rich(text) {
+  if (typeof text !== 'string') return text
+  return text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).map((part, i) =>
+    part.startsWith('**') ? (
+      <strong key={i}>{part.slice(2, -2)}</strong>
+    ) : part.startsWith('`') ? (
+      <code key={i}>{part.slice(1, -1)}</code>
+    ) : (
+      part
+    ),
+  )
+}
+
+// An image; if the file isn't there yet, a labeled slot shows instead.
+function Figure({ block }) {
+  const [missing, setMissing] = useState(false)
+  const cls = ['pd-figure', block.full && 'pd-figure--full', block.wide && 'pd-figure--wide',
+    block.tall && 'pd-figure--tall', block.phone && 'pd-figure--phone'].filter(Boolean).join(' ')
+  const img = <img src={block.src} alt={block.alt ?? block.caption} onError={() => setMissing(true)} />
+  return (
+    <figure className={cls}>
+      {!block.src || missing ? (
+        <div className="pd-figure__slot">{block.todo ?? 'Image coming'}</div>
+      ) : block.zoom ? (
+        <a href={block.src} target="_blank" rel="noreferrer" className="pd-figure__zoom">
+          {img}
+        </a>
+      ) : (
+        img
+      )}
+      {block.caption && (
+        <figcaption>
+          {block.caption}
+          {block.src && block.zoom && !missing && <span className="no-print"> · Click to open full size.</span>}
+        </figcaption>
+      )}
+    </figure>
+  )
+}
+
 function Block({ block }) {
   switch (block.type) {
     case 'p':
-      return <p className="pd-p">{block.text}</p>
+      return <p className="pd-p">{rich(block.text)}</p>
+    case 'quote':
+      return <blockquote className="pd-quote">{block.text}</blockquote>
     case 'h4':
       return <h4 className="pd-h4">{block.text}</h4>
     case 'list':
@@ -22,7 +66,7 @@ function Block({ block }) {
           {block.title && <p className="pd-list__title">{block.title}</p>}
           <ul className="pd-list">
             {block.items.map((it, i) => (
-              <li key={i}>{it}</li>
+              <li key={i}>{rich(it)}</li>
             ))}
           </ul>
         </div>
@@ -94,25 +138,7 @@ function Block({ block }) {
         </dl>
       )
     case 'figure':
-      return (
-        <figure className={`pd-figure${block.full ? ' pd-figure--full' : ''}${block.wide ? ' pd-figure--wide' : ''}${block.tall ? ' pd-figure--tall' : ''}`}>
-          {block.src && block.zoom ? (
-            <a href={block.src} target="_blank" rel="noreferrer" className="pd-figure__zoom">
-              <img src={block.src} alt={block.alt ?? block.caption} />
-            </a>
-          ) : block.src ? (
-            <img src={block.src} alt={block.alt ?? block.caption} />
-          ) : (
-            <div className="pd-figure__slot">{block.todo ?? 'Image coming'}</div>
-          )}
-          {block.caption && (
-            <figcaption>
-              {block.caption}
-              {block.src && block.zoom && <span className="no-print"> · Click to open full size.</span>}
-            </figcaption>
-          )}
-        </figure>
-      )
+      return <Figure block={block} />
     case 'todo':
       return <Todo text={block.text} />
     case 'sub':
