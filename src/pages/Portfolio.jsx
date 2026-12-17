@@ -3,20 +3,16 @@ import ProjectCard from '../components/ProjectCard.jsx'
 
 export default function Portfolio() {
   return (
-    <section className="container page">
-      <header className="page__head">
-        <p className="page__eyebrow">Selected Work</p>
-        <h1 className="page__title">Portfolio</h1>
-        <p className="page__lead">
-          Projects in analytics, automation, and AI. New work is added regularly.
-        </p>
+    <div className="pf">
+      <header className="pf__intro">
+        <h1>Portfolio</h1>
+        <p>Some of my latest work…</p>
       </header>
-
-      <div className="pgrid">
+      <div className="pgrid pf__grid">
         {projects.map((p) => (
           <ProjectCard key={p.slug} project={p} />
         ))}
       </div>
-    </section>
+    </div>
   )
 }

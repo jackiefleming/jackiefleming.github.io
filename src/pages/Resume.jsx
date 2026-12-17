@@ -1,76 +1,89 @@
-import { profile, experience, education, competencies } from '../data/resume.js'
+import { profile, experience, education, competencies, school } from '../data/resume.js'
+import Brand from '../components/Brand.jsx'
+
+// Group back-to-back roles at the same company (e.g. two Old Navy roles).
+function groupByBrand(jobs) {
+  const groups = []
+  jobs.forEach((job) => {
+    const last = groups[groups.length - 1]
+    if (last && last.brand === job.brand) last.roles.push(job)
+    else groups.push({ brand: job.brand, org: job.org, location: job.location, roles: [job] })
+  })
+  return groups
+}
+
+function Role({ title, when, points = [] }) {
+  return (
+    <div className="rs-role">
+      <h3>{title}</h3>
+      <p className="rs-role__when">{when}</p>
+      {points.length > 0 && (
+        <ul>
+          {points.map((p) => (
+            <li key={p}>{p}</li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
+
+function Row({ brand, captions, children }) {
+  return (
+    <article className="rs-row">
+      <div className="rs-row__brand">
+        <Brand id={brand} />
+        <small>
+          {captions.map((c, i) => (
+            <span key={c}>
+              {i > 0 && <br />}
+              {c}
+            </span>
+          ))}
+        </small>
+      </div>
+      <div>{children}</div>
+    </article>
+  )
+}
 
 export default function Resume() {
   return (
-    <section className="container page">
-      <header className="page__head">
-        <p className="page__eyebrow">{profile.focus}</p>
-        <h1 className="page__title">Résumé</h1>
-        <p className="page__lead">{profile.intro}</p>
+    <div className="resume-page">
+      <header className="rs-head">
+        <h1>Resume</h1>
+        <p className="rs-head__meta">MBA Candidate · Finance &amp; Analytics · Graduating April 2027</p>
+        <p className="rs-head__lead">{profile.intro}</p>
       </header>
 
-      <div className="resume">
-        <div className="resume__col">
-          <h2 className="resume__heading">Experience</h2>
-          <ol className="timeline">
-            {experience.map((job, i) => (
-              <li key={i} className="timeline__item">
-                <div className="timeline__top">
-                  <h3 className="timeline__role">{job.role}</h3>
-                  <span className="timeline__date">{job.date}</span>
-                </div>
-                <p className="timeline__company">
-                  {job.company} · <span>{job.location}</span>
-                </p>
-                <ul className="timeline__points">
-                  {job.points.map((p, j) => (
-                    <li key={j}>{p}</li>
-                  ))}
-                </ul>
-              </li>
+      <section className="rs-section">
+        <h2>Experience</h2>
+        {groupByBrand(experience).map((g) => (
+          <Row key={g.brand + g.roles[0].date} brand={g.brand} captions={[...g.org, g.location]}>
+            {g.roles.map((r) => (
+              <Role key={r.role} title={r.role} when={r.date} points={r.points} />
             ))}
-          </ol>
-        </div>
+          </Row>
+        ))}
+      </section>
 
-        <aside className="resume__col resume__col--side">
-          <h2 className="resume__heading">Education</h2>
-          {education.map((ed, i) => (
-            <div key={i} className="edu">
-              <h3 className="edu__degree">{ed.degree}</h3>
-              <p className="edu__school">{ed.school}</p>
-              <p className="edu__date">{ed.date}</p>
-              {ed.details.length > 0 && (
-                <ul className="edu__details">
-                  {ed.details.map((d, j) => (
-                    <li key={j}>{d}</li>
-                  ))}
-                </ul>
-              )}
-            </div>
+      <section className="rs-section">
+        <h2>Education</h2>
+        <Row brand={school.brand} captions={[school.location]}>
+          {education.map((ed) => (
+            <Role key={ed.degree} title={ed.degree} when={ed.line} points={ed.details} />
           ))}
+        </Row>
+      </section>
 
-          <h2 className="resume__heading resume__heading--spaced">Core competencies</h2>
-          <ul className="skills">
-            {competencies.map((c) => (
-              <li key={c} className="skill">
-                {c}
-              </li>
-            ))}
-          </ul>
-
-          <h2 className="resume__heading resume__heading--spaced">Contact</h2>
-          <ul className="contact">
-            <li>
-              <a href={`mailto:${profile.email}`}>{profile.email}</a>
-            </li>
-            <li>
-              <a href={profile.linkedin} target="_blank" rel="noreferrer">
-                LinkedIn
-              </a>
-            </li>
-          </ul>
-        </aside>
-      </div>
-    </section>
+      <section className="rs-section">
+        <h2>Toolkit</h2>
+        <ul className="rs-tags">
+          {competencies.map((c) => (
+            <li key={c}>{c}</li>
+          ))}
+        </ul>
+      </section>
+    </div>
   )
 }

@@ -14,6 +14,26 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/jackie-fleming/',
 }
 
+// Home page copy.
+export const home = {
+  headline: ['More clarity.', 'Less', 'chaos.'],
+  intro:
+    'Hi, my name is Jackie. I’ve been bringing clarity and insights to retailers for over 6 years. ' +
+    'I love using data to help businesses make better decisions.',
+  brandsLead:
+    'From San Francisco to New York City I’ve worked with brands that range from revenue of ' +
+    '$500 million to $100 billion.',
+  // Brand names around the sentence. speed = how fast each drifts while scrolling.
+  brands: [
+    { id: 'target', caption: 'Corporate FP&A', speed: 0.06 },
+    { id: 'westelm', caption: 'Inventory planning', speed: 0.04 },
+    { id: 'sees', caption: 'Pricing & analytics', speed: -0.05 },
+    { id: 'gap', caption: 'Inventory planning', speed: -0.03 },
+    { id: 'oldnavy', caption: 'Inventory planning', speed: -0.06 },
+  ],
+  roles: 'Open to Corporate FP&A and supply & demand planning roles',
+}
+
 // Headline results, pulled straight from the resume.
 export const highlights = [
   { value: '10%', label: 'more accurate forecasts than the company average at West Elm' },
@@ -25,7 +45,7 @@ export const highlights = [
 export const strengths = [
   {
     title: 'Analytical rigor with empathy',
-    body: 'Pair quantitative analysis with people-oriented communication — the numbers and the humans behind them.',
+    body: 'Pair quantitative analysis with people-oriented communication: the numbers and the humans behind them.',
   },
   {
     title: 'Strategic connection',
@@ -37,7 +57,7 @@ export const strengths = [
   },
   {
     title: 'Order and clarity',
-    body: 'Bring structure to complex problems — in processes, data, and plans.',
+    body: 'Bring structure to complex problems in processes, data, and plans.',
   },
   {
     title: 'Team cohesion',
@@ -78,9 +98,13 @@ export const interests = [
   },
 ]
 
+// Shown as one BYU block on the Resume page.
+export const school = { brand: 'byu', location: 'Provo, UT' }
+
 export const education = [
   {
     degree: 'MBA, Finance and Analytics Emphasis',
+    line: 'Marriott School of Business · Graduating April 2027',
     school: 'Brigham Young University, Marriott School of Business',
     date: 'Graduating April 2027 · Provo, UT',
     details: [
@@ -90,6 +114,7 @@ export const education = [
   },
   {
     degree: 'B.S., Economics',
+    line: 'Brigham Young University · December 2015',
     school: 'Brigham Young University',
     date: 'December 2015 · Provo, UT',
     details: [],
@@ -99,6 +124,8 @@ export const education = [
 export const experience = [
   {
     company: 'Target Corporation',
+    brand: 'target',
+    org: [],
     role: 'MBA Finance Intern, Leadership Development Program',
     location: 'Minneapolis, MN',
     date: 'Jun 2026 – Aug 2026',
@@ -110,6 +137,8 @@ export const experience = [
   },
   {
     company: 'Williams-Sonoma, Inc. — West Elm',
+    brand: 'westelm',
+    org: ['Williams-Sonoma, Inc.'],
     role: 'Inventory Planner',
     location: 'New York, NY',
     date: 'Apr 2024 – Feb 2025',
@@ -120,6 +149,8 @@ export const experience = [
   },
   {
     company: "See's Candies",
+    brand: 'sees',
+    org: [],
     role: 'Marketing Pricing and Data Analyst',
     location: 'San Francisco, CA',
     date: 'Jan 2023 – Aug 2023',
@@ -131,6 +162,8 @@ export const experience = [
   },
   {
     company: 'Gap Inc. — Old Navy',
+    brand: 'oldnavy',
+    org: ['Gap Inc.'],
     role: 'Inventory Planning Analyst',
     location: 'San Francisco, CA',
     date: 'Jul 2019 – Feb 2020',
@@ -140,6 +173,8 @@ export const experience = [
   },
   {
     company: 'Gap Inc. — Old Navy',
+    brand: 'oldnavy',
+    org: ['Gap Inc.'],
     role: 'Rotational Management Program Trainee',
     location: 'San Francisco, CA',
     date: 'Sep 2018 – Jul 2019',
@@ -149,6 +184,8 @@ export const experience = [
   },
   {
     company: 'Gap Inc. — Gap Online',
+    brand: 'gap',
+    org: ['Gap Online'],
     role: 'Online Inventory Specialist',
     location: 'San Francisco, CA',
     date: 'Jan 2017 – Sep 2018',

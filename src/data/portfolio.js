@@ -4,6 +4,7 @@
 
 // Palette pulled from the "funky ice cream pints" reference image.
 // Each widget pairs two colors that sit opposite on the color wheel.
+// tags/blurb show under the thumbnail; featured projects also appear on the home page.
 export const palette = {
   green: '#2a9d6b',
   purple: '#8f5ab8',
@@ -25,6 +26,10 @@ export const projects = [
     title: 'Database Design and Data Modeling',
     status: 'live',
     colors: { bg: palette.green, fg: palette.purple },
+    text: '#fff', // title color on the thumbnail
+    tags: ['PostgreSQL', 'Supabase', 'Data Modeling', 'Claude Code', 'Colab'],
+    blurb: 'A filterable library of my digital sewing patterns, from domain model to live app to analysis.',
+    featured: true, // shown on the home page
     detail: {
       title: 'Database Design and Data Modeling',
       summary:
@@ -598,41 +603,58 @@ export const projects = [
     title: 'Financial Statements Data Analytics',
     status: 'soon',
     colors: { bg: palette.blue, fg: palette.orange },
+    text: '#111', // title color on the thumbnail
+    tags: ['Financial Statement Analysis', 'Python'],
+    featured: true, // shown on the home page
   },
   {
     slug: 'ai-video',
     title: 'AI Generated Video Content',
     status: 'soon',
     colors: { bg: palette.purple, fg: palette.yellow },
+    text: '#fff', // title color on the thumbnail
+    tags: ['Generative AI', 'Video'],
+    featured: true, // shown on the home page
   },
   {
     slug: 'ai-ad-images',
     title: 'AI Generated Images for Ad Campaign',
     status: 'soon',
     colors: { bg: palette.orange, fg: palette.blue },
+    text: '#111', // title color on the thumbnail
+    tags: ['Generative AI', 'Image Generation', 'Advertising'],
   },
   {
     slug: 'notebooklm',
     title: 'NotebookLM Content Generation',
     status: 'soon',
     colors: { bg: palette.pink, fg: palette.leaf },
+    text: '#111', // title color on the thumbnail
+    tags: ['NotebookLM', 'Content Generation'],
   },
   {
     slug: 'n8n-docker',
     title: 'n8n Workflow & Docker',
     status: 'soon',
     colors: { bg: palette.teal, fg: palette.red },
+    text: '#111', // title color on the thumbnail
+    tags: ['Automation', 'n8n', 'Docker'],
+    featured: true, // shown on the home page
   },
   {
     slug: 'claude-skills',
     title: 'Claude Skills',
     status: 'soon',
     colors: { bg: palette.yellow, fg: palette.violet },
+    text: '#111', // title color on the thumbnail
+    tags: ['Claude', 'Skills', 'Automation'],
   },
   {
     slug: 'local-llm',
     title: 'Local LLM Training',
     status: 'soon',
     colors: { bg: palette.red, fg: palette.teal },
+    text: '#fff', // title color on the thumbnail
+    tags: ['Local LLMs', 'Model Training'],
   },
 ]

@@ -69,14 +69,22 @@ forecasting expertise, now applied to corporate finance.*
   plus 7 marked **"Coming soon"**: Financial Statements Data Analytics, AI Generated
   Video Content, AI Generated Images for Ad Campaign, NotebookLM Content
   Generation, n8n Workflow & Docker, Claude Skills, Local LLM Training.
-- Adding a project = an entry in `src/data/portfolio.js` (+ an illustration).
+- Adding a project = an entry in `src/data/portfolio.js` (colors, tags, blurb).
 
 ## 5. Name & design direction
 
 - **Site name:** "Jackie Fleming", with focus line **"FP&A · Planning & Strategy"**.
-- **Look:** keep the current "polished & editorial" style — warm cream paper
-  background, near-black ink text, one claret accent (`#9a3b2e`); **Fraunces**
-  (serif headings; Newsreader tried but Fraunces stands out more) + Inter (body). Generous whitespace, no decorative clutter.
+- **Look (redesign, Dec 2026, inspired by ollivere.webflow.io):** black and white,
+  no color accent. Off-white paper `#f7f6f1`, near-black ink `#222120`, charcoal
+  bands `#262424`. **Lora** for all text. Each home section fills a full screen.
+  Only the portfolio thumbnails keep the ice-cream colors.
+- **Home:** "More clarity. Less chaos." with silver shears cutting "chaos." in half;
+  a one-paragraph intro; a dark band of employers (Target, west elm, See's Candies,
+  GAP, Old Navy) around a sentence on brand scale; "Things I do" with nine-patch
+  quilt icons; "Some of my latest work…"; "Let's talk."
+- **Resume:** one row per company with its name in brand-style type, then roles.
+- **Earlier looks tried:** Fraunces + Inter with a claret accent (first live
+  version); a Touchy Coffee-style color-band mockup (not used).
 - **What users notice first:** name, focus line, one-sentence value statement, and
   contact links above the fold.
 

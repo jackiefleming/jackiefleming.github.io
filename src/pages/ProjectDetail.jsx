@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import { projects } from '../data/portfolio.js'
-import ProjectArt from '../components/ProjectArt.jsx'
+import ProjectThumb from '../components/ProjectThumb.jsx'
 import Portfolio from './Portfolio.jsx'
 
 const num = (i) => String(i).padStart(2, '0')
@@ -153,7 +153,7 @@ export default function ProjectDetail() {
           <p className="page__lead">{detail.summary}</p>
         </div>
         <div className="pdetail__hero">
-          <ProjectArt slug={project.slug} colors={colors} />
+          <ProjectThumb project={project} showTitle={false} />
         </div>
       </header>
 
