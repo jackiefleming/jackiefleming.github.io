@@ -4,8 +4,8 @@ import { profile, home } from '../data/resume.js'
 // "Let's talk." closes every page. Its look follows the page above it.
 export default function Footer() {
   const { pathname } = useLocation()
-  const variant =
-    pathname === '/' ? 'tall' : pathname === '/portfolio' ? 'light' : 'dark'
+  const path = pathname.replace(/\/+$/, '') || '/'
+  const variant = path === '/' ? 'tall' : path === '/portfolio' ? 'light' : 'dark'
   const year = new Date().getFullYear()
 
   return (

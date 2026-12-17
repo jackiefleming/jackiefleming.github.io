@@ -9,7 +9,8 @@ const links = [
 
 export default function Nav() {
   const { pathname } = useLocation()
-  const dark = pathname === '/portfolio'
+  const path = pathname.replace(/\/+$/, '') || '/'
+  const dark = path === '/portfolio'
 
   return (
     <header className={`topbar ${dark ? 'topbar--dark' : ''}`}>
